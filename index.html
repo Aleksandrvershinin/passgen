@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Генератор паролей из строки</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <main class="card">
+        <h1>Пароль из строки</h1>
+        <p>Генерация идёт локально в браузере через Web Crypto API — данные никуда не отправляются.</p>
+
+        <label>
+            Исходная строка
+            <input id="seed" type="text" placeholder="github.com:user" autocomplete="off" />
+        </label>
+
+        <label>
+            Мастер-секрет
+            <input id="secret" type="password" placeholder="секретная фраза" autocomplete="off" />
+        </label>
+
+        <div class="grid-2">
+            <label>
+                Версия (необязательно)
+                <input id="version" type="text" placeholder="например, 2" autocomplete="off" />
+            </label>
+
+            <label>
+                Длина пароля (4–64)
+                <input id="length" type="number" min="4" max="64" value="16" />
+            </label>
+        </div>
+
+        <fieldset class="charset">
+            <legend>Символы в пароле</legend>
+            <label class="check"><input id="useLower" type="checkbox" checked /> a–z</label>
+            <label class="check"><input id="useUpper" type="checkbox" checked /> A–Z</label>
+            <label class="check"><input id="useDigits" type="checkbox" checked /> 0–9</label>
+            <label class="check"><input id="useSymbols" type="checkbox" checked /> !@#$...</label>
+        </fieldset>
+
+        <button id="generate" type="button">Сгенерировать</button>
+
+        <div class="row">
+            <input id="result" class="out" type="text" readonly placeholder="Здесь появится пароль" />
+            <button id="copy" class="secondary" type="button">Копировать</button>
+        </div>
+
+        <p id="status" class="status" role="status"></p>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+</body>
+
+</html>
